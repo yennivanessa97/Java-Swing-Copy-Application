@@ -1,0 +1,11 @@
+# NetBeans (Java with Ant)
+build/
+dist/
+nbbuild/
+nbdist/
+
+# Compiled Java files
+*.class
+
+# Log files
+*.log
