@@ -44,6 +44,7 @@ public class MainScreen extends javax.swing.JFrame {
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel2.setText("Enter the message");
 
+        txtCopy.setEditable(false);
         txtCopy.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
         txtMessage.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -55,20 +56,29 @@ public class MainScreen extends javax.swing.JFrame {
 
         btnCopy.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         btnCopy.setText("Copy");
+        btnCopy.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCopyActionPerformed(evt);
+            }
+        });
 
         btnClean.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         btnClean.setText("Clean");
+        btnClean.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCleanActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(99, 99, 99)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(txtCopy, javax.swing.GroupLayout.PREFERRED_SIZE, 194, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(99, 99, 99)
-                        .addComponent(txtMessage, javax.swing.GroupLayout.PREFERRED_SIZE, 194, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(txtMessage, javax.swing.GroupLayout.PREFERRED_SIZE, 194, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(91, Short.MAX_VALUE)
@@ -124,6 +134,17 @@ public class MainScreen extends javax.swing.JFrame {
     private void txtMessageActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtMessageActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtMessageActionPerformed
+
+    private void btnCopyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCopyActionPerformed
+       String message = txtMessage.getText();
+       txtCopy.setText(message);
+    }//GEN-LAST:event_btnCopyActionPerformed
+
+    private void btnCleanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCleanActionPerformed
+       
+        txtMessage.setText("");
+        txtCopy.setText("");
+    }//GEN-LAST:event_btnCleanActionPerformed
 
   
     // Variables declaration - do not modify//GEN-BEGIN:variables
